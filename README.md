@@ -1,4 +1,4 @@
-# Proyecto Retail - Preentrega 2 SQL
+# Proyecto Retail - Curso SQL Coderhouse
 
 ## Descripción del proyecto
 
@@ -49,3 +49,117 @@ El script creará las tablas, insertará los datos iniciales y realizará las op
 **Curso:** SQL - Coderhouse
 
 **Entrega:** Preentrega 2 - Tablas principales con restricciones y datos iniciales
+
+
+
+---
+
+# Pre-entrega 4 - Consultas multicapa para análisis de negocio
+
+## Objetivo
+
+Aplicar consultas SQL que permitan obtener información relevante para la toma de decisiones comerciales, utilizando múltiples tablas, funciones de agregación, subconsultas y filtros.
+
+## Archivos de la pre-entrega
+
+- `datos-practica-modulo4.sql`: creación de las tablas y carga de los datos de práctica.
+- `pre-entrega-modulo4.sql`: resolución de las tres consultas de negocio solicitadas.
+
+## Estructura de la base de datos
+
+Para esta actividad se utiliza el esquema independiente `practica_m4`, compuesto por cuatro tablas:
+
+| Tabla | Descripción | Registros |
+|---|---|---:|
+| categorias | Categorías de productos | 3 |
+| clientes | Clientes registrados | 5 |
+| productos | Productos disponibles y sus precios | 10 |
+| ventas | Operaciones de compra realizadas | 10 |
+
+Las tablas se relacionan mediante claves primarias (PRIMARY KEY) y claves foráneas (FOREIGN KEY).
+
+## Consultas desarrolladas
+
+### 1. Rentabilidad por categoría
+
+Identifica las categorías que generan mayores ingresos, mostrando el total de unidades vendidas y los ingresos obtenidos.
+
+Se utilizan INNER JOIN, SUM, GROUP BY, HAVING y ORDER BY.
+
+Se estableció un umbral de $500 para identificar las categorías con mayores ingresos dentro del conjunto de datos de práctica.
+
+El análisis calcula ingresos y no rentabilidad neta, debido a que no se dispone de información sobre los costos ni de precios históricos de venta.
+
+Resultados obtenidos:
+
+| Categoría | Unidades vendidas | Ingreso total |
+|---|---:|---:|
+| Tecnología | 6 | $1.875 |
+| Deportes | 7 | $850 |
+
+### 2. Clientes sin compras
+
+Identifica clientes registrados que todavía no realizaron ninguna compra, con el objetivo de orientar campañas comerciales destinadas a incentivar su primera compra.
+
+Se utilizan LEFT JOIN, IS NULL, SUM, COALESCE y GROUP BY.
+
+Resultados obtenidos:
+
+| Cliente | Unidades compradas |
+|---|---:|
+| Elena | 0 |
+
+### 3. Top de compras por cliente
+
+Identifica el producto comprado con mayor frecuencia por cada cliente y la fecha de su última transacción.
+
+Se utilizan INNER JOIN, subconsultas correlacionadas, COUNT, GROUP BY, MAX, ORDER BY y LIMIT.
+
+El producto más comprado se determina por la cantidad de operaciones de compra y no por la cantidad de unidades adquiridas.
+
+En caso de empate, se utiliza el orden alfabético del producto y luego su identificador.
+
+Se incluyen únicamente los clientes que realizaron compras.
+
+Resultados obtenidos:
+
+| Cliente | Producto más comprado | Última transacción |
+|---|---|---|
+| Ana | Mouse | 2024-04-10 |
+| Bruno | Bicicleta | 2024-04-02 |
+| Carla | Pelota | 2024-05-01 |
+| Diego | Monitor | 2024-05-04 |
+
+## Instrucciones de ejecución
+
+1. Crear o seleccionar una base de datos en PostgreSQL.
+2. Conectarse mediante DBeaver o pgAdmin.
+3. Ejecutar el archivo `datos-practica-modulo4.sql` para crear el esquema, las tablas y cargar los datos.
+4. Abrir el archivo `pre-entrega-modulo4.sql`.
+5. Ejecutar las tres consultas y verificar sus resultados.
+
+El script de preparación de datos debe ejecutarse una sola vez sobre una base de datos que no contenga las tablas del esquema `practica_m4`.
+
+Si las tablas y los datos de práctica ya están cargados, se puede ejecutar directamente el archivo `pre-entrega-modulo4.sql`.
+
+## Conocimientos aplicados
+
+- INNER JOIN y LEFT JOIN.
+- Alias de tablas y columnas.
+- Funciones de agregación: SUM, COUNT y MAX.
+- Agrupación de datos mediante GROUP BY.
+- Filtrado de resultados mediante WHERE y HAVING.
+- Manejo de valores NULL mediante IS NULL y COALESCE.
+- Subconsultas correlacionadas.
+- Ordenamiento y limitación de resultados.
+- Documentación y buenas prácticas de SQL.
+
+## Verificación
+
+Las tres consultas fueron ejecutadas correctamente en PostgreSQL mediante DBeaver y sus resultados fueron verificados.
+
+**Autor:** Tomas Castellano
+
+**Curso:** SQL - Coderhouse
+
+**Entrega:** Pre-entrega 4 - Consultas multicapa para análisis de negocio.
