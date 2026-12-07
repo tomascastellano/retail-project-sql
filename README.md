@@ -163,3 +163,79 @@ Las tres consultas fueron ejecutadas correctamente en PostgreSQL mediante DBeave
 **Curso:** SQL - Coderhouse
 
 **Entrega:** Pre-entrega 4 - Consultas multicapa para análisis de negocio.
+
+---
+
+## Módulo 5 - Unidad 1: Análisis de ventas con CTEs
+
+### Objetivo
+
+Identificar las regiones cuyo total de ventas supera el promedio
+general de las ventas individuales, utilizando expresiones de
+tabla comunes (CTEs) y subconsultas.
+
+### Archivos
+
+- `modulo_5/analisis_ctes.sql`: consulta principal de la actividad.
+- `modulo_5/datos_practica_m5_u1.sql`: creación de tablas y carga
+  de datos necesarios para reproducir el ejercicio.
+
+### Preparación de los datos
+
+Se reutilizaron los datos del Módulo 4, creando un esquema
+independiente llamado `practica_m5_u1`.
+
+Se incorporaron regiones ficticias utilizando los identificadores
+de los clientes y se calculó el monto de cada venta multiplicando
+el precio del producto por la cantidad vendida.
+
+| Tabla | Cantidad de registros |
+|---|---:|
+| regiones | 4 |
+| productos | 10 |
+| ventas | 10 |
+
+### Resultados obtenidos
+
+El promedio general de las ventas individuales fue de 284,50.
+
+| Región | Total de ventas |
+|---|---:|
+| Norte | 1275,00 |
+| Oeste | 640,00 |
+| Sur | 580,00 |
+| Este | 350,00 |
+
+Las cuatro regiones superaron el promedio general.
+Norte presentó el mayor total de ventas.
+
+El filtro compara los totales regionales con el promedio de
+las ventas individuales, no con el promedio de los totales
+por región.
+
+### Conceptos aplicados
+
+- Expresiones de tabla comunes (CTEs).
+- WITH.
+- INNER JOIN.
+- Funciones de agregación (SUM y AVG).
+- GROUP BY.
+- Subconsultas.
+- Filtrado mediante WHERE.
+- Ordenamiento mediante ORDER BY DESC.
+
+### Instrucciones de ejecución
+
+Para reproducir la actividad en PostgreSQL desde una
+base de datos sin los esquemas de práctica, ejecutar
+los archivos en el siguiente orden:
+
+1. `datos-practica-modulo4.sql`
+2. `modulo_5/datos_practica_m5_u1.sql`
+3. `modulo_5/analisis_ctes.sql`
+
+Si los esquemas y sus datos ya existen, no es necesario
+volver a ejecutar los archivos de preparación.
+
+La consulta principal fue ejecutada y verificada
+correctamente en PostgreSQL utilizando DBeaver.
