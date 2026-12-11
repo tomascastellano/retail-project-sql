@@ -239,3 +239,171 @@ volver a ejecutar los archivos de preparación.
 
 La consulta principal fue ejecutada y verificada
 correctamente en PostgreSQL utilizando DBeaver.
+
+---
+
+## Pre-entrega 5 - Análisis avanzado con Window Functions
+
+### Objetivo
+
+Generar un reporte mensual de ventas por categoría mediante
+expresiones de tabla comunes (CTEs), funciones de ventana
+y lógica condicional, para facilitar el análisis del rendimiento
+comercial y la toma de decisiones.
+
+### Archivo de la pre-entrega
+
+- `modulo_5/preentrega_analisis_avanzado.sql`: consulta avanzada
+  de análisis mensual de ventas por categoría.
+
+### Dataset utilizado
+
+Se reutilizan las tablas del esquema `practica_m4`,
+sin modificar los datos originales.
+
+| Tabla | Cantidad de registros |
+|---|---:|
+| ventas | 10 |
+| productos | 10 |
+| categorias | 3 |
+
+El período analizado comprende marzo, abril y mayo de 2024.
+
+### Estructura de la consulta
+
+**1. CTE ventas_mensuales**
+
+Relaciona las tablas ventas, productos y categorias mediante
+INNER JOIN. Agrupa los registros por año, mes y categoría
+utilizando DATE_TRUNC y calcula el importe total de ventas
+mediante SUM.
+
+**2. CTE metricas_ventana**
+
+Utiliza los resultados de la primera CTE para calcular:
+
+- Ranking mensual de categorías mediante RANK().
+- Ventas acumuladas por categoría mediante SUM() OVER().
+- Acumulado cronológico desde el primer mes hasta el actual.
+
+**3. Consulta final**
+
+Utiliza AVG() OVER() para calcular el promedio histórico
+mensual de cada categoría y CASE WHEN para clasificar
+su rendimiento como `Exitoso` o `Bajo el promedio`.
+
+### Criterios de negocio
+
+- Las ventas se analizan por importe monetario y no por
+  cantidad de unidades.
+- El importe se calcula multiplicando el precio registrado
+  en productos por la cantidad vendida, dado que el dataset
+  no almacena precios históricos de cada transacción.
+- Solo se incluyen meses y categorías con ventas registradas.
+- El promedio histórico incluye todos los meses registrados
+  de cada categoría, incluido el mes evaluado.
+- Una venta igual o superior al promedio se clasifica
+  como Exitoso.
+- Los empates en el ranking comparten posición.
+
+### Resultados obtenidos
+
+| Mes | Categoría | Total ventas | Ranking | Acumulado | Clasificación |
+|---|---|---:|---:|---:|---|
+| 2024-03 | Tecnología | 1250 | 1 | 1250 | Exitoso |
+| 2024-03 | Deportes | 90 | 2 | 90 | Bajo el promedio |
+| 2024-03 | Hogar | 80 | 3 | 80 | Exitoso |
+| 2024-04 | Deportes | 560 | 1 | 650 | Exitoso |
+| 2024-04 | Tecnología | 25 | 2 | 1275 | Bajo el promedio |
+| 2024-05 | Tecnología | 600 | 1 | 1875 | Bajo el promedio |
+| 2024-05 | Deportes | 200 | 2 | 850 | Bajo el promedio |
+| 2024-05 | Hogar | 40 | 3 | 120 | Bajo el promedio |
+
+### Resumen por categoría
+
+| Categoría | Total histórico | Promedio mensual |
+|---|---:|---:|
+| Tecnología | 1875 | 625,00 |
+| Deportes | 850 | 283,33 |
+| Hogar | 120 | 60,00 |
+
+- Importe total de ventas: 2845.
+- Registros generados: 8.
+- Registros clasificados como Exitoso: 3 (37,5%).
+- Registros clasificados como Bajo el promedio: 5 (62,5%).
+
+### Interpretación de los resultados
+
+Tecnología presenta el mayor importe acumulado de ventas,
+con un total de 1875.
+
+Deportes lidera el ranking de abril con ventas de 560,
+superando su promedio histórico mensual de 283,33.
+
+En mayo, Tecnología ocupa el primer puesto del ranking
+con ventas de 600, pero su rendimiento se clasifica como
+Bajo el promedio, dado que su promedio histórico es de 625.
+
+Esto demuestra que el ranking mensual y la clasificación
+histórica representan indicadores diferentes y complementarios.
+
+### Validación y pruebas de casos límite
+
+La consulta fue ejecutada y verificada en PostgreSQL
+utilizando DBeaver.
+
+También se realizaron pruebas independientes con datos
+mensuales ficticios mediante VALUES, sin modificar las
+tablas originales.
+
+| Caso evaluado | Resultado |
+|---|---|
+| Empates en RANK() | Correcto |
+| Venta igual al promedio | Correcto |
+| Categoría con un único mes | Correcto |
+| Cambio de año | Correcto |
+| Mes intermedio sin ventas | Correcto |
+| Venta inferior al promedio | Correcto |
+
+Los nueve registros de la prueba adicional coincidieron
+con los resultados esperados.
+
+### Conocimientos aplicados
+
+- Expresiones de tabla comunes (CTEs).
+- INNER JOIN entre múltiples tablas.
+- Agrupación mediante GROUP BY.
+- Funciones de agregación SUM y AVG.
+- Manejo de fechas mediante DATE_TRUNC.
+- Funciones de ventana.
+- RANK() y tratamiento de empates.
+- PARTITION BY y ORDER BY.
+- Running Total mediante SUM() OVER().
+- Marcos de ventana mediante ROWS BETWEEN.
+- Lógica condicional CASE WHEN.
+- Validación de resultados y casos límite.
+- Documentación y buenas prácticas de SQL.
+
+### Instrucciones de ejecución
+
+1. Conectarse a la base de datos retail_project mediante
+   DBeaver o pgAdmin.
+2. Si el esquema practica_m4 y sus datos todavía no existen,
+   ejecutar el archivo `datos-practica-modulo4.sql`.
+3. Abrir el archivo `modulo_5/preentrega_analisis_avanzado.sql`.
+4. Ejecutar el script completo.
+5. Verificar que el reporte contenga ocho registros
+   y seis columnas.
+
+Si el esquema y los datos ya existen, no es necesario
+volver a ejecutar el archivo de preparación.
+
+La consulta de análisis es exclusivamente de lectura
+y no modifica los registros de la base de datos.
+
+**Autor:** Tomas Castellano
+
+**Curso:** SQL - Coderhouse
+
+**Entrega:** Pre-entrega 5 - Script de análisis avanzado
+con Window Functions.
